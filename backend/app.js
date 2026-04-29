@@ -14,6 +14,10 @@ app.post("/login", (req, res) => {
   const { name, password } = req.body;
   console.log(req.body);
 
+  if (!name || !password) {
+    res.status(404).json({ message: "name or password missing" });
+  }
+
   if (name === "admin" && password == "admin123") {
     res.status(200).json({ message: "login successfully" });
   } else {

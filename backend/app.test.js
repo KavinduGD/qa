@@ -2,7 +2,7 @@ const request = require("supertest");
 const app = require("./app");
 
 describe("POST /login", () => {
-  // ✅ Success case
+  //  Success case
   it("should return 200 when credentials are correct", async () => {
     const res = await request(app).post("/login").send({
       name: "admin",
@@ -13,7 +13,7 @@ describe("POST /login", () => {
     expect(res.body.message).toBe("login successfully");
   });
 
-  // ❌ Wrong password
+  //  Wrong password
   it("should return 401 when password is wrong", async () => {
     const res = await request(app).post("/login").send({
       name: "admin",
@@ -24,10 +24,11 @@ describe("POST /login", () => {
     expect(res.body.message).toBe("invalid password or name");
   });
 
-  // ❌ Missing fields
+  //  Missing fields
   it("should return 401 when fields are missing", async () => {
     const res = await request(app).post("/login").send({}); // empty body
 
-    expect(res.statusCode).toBe(401);
+    expect(res.statusCode).toBe(404);
+    expect(res.body.message).toBe("name or password missing");
   });
 });
